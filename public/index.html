@@ -184,68 +184,41 @@
     <div class="wrap">
       <p class="kicker">Get started</p>
       <h2 id="qs-title">Copy a prompt, paste it where it belongs.</h2>
-      <p class="section-lede">Two ways to install. The <strong>terminal prompt</strong> is for you to type yourself. The <strong>AI prompt</strong> is for your assistant to follow; it stops and asks you before doing anything important.</p>
+      <p class="section-lede">One line installs COS Kit for DeepSeek Harness Desktop. Pick the terminal prompt to type yourself, or paste the AI prompt into your assistant.</p>
       <div class="qs-tabs" role="tablist" aria-label="Prompt style">
         <button class="qs-tab" id="tab-cli" role="tab" aria-selected="true" aria-controls="panel-cli">Terminal prompt</button>
         <button class="qs-tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="panel-ai">AI prompt</button>
       </div>
       <div class="qs-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli">
-        <div class="qs-head"><span>Terminal (Linux, Python 3.10 or newer)</span><button class="copy-btn" type="button" data-copy-target="prompt-cli">Copy</button></div>
-        <pre id="prompt-cli"><code><span class="cm"># 1. Try COS Kit safely. Nothing on your computer changes.</span>
-git clone https://github.com/StartUpContinuity-com/cos-kit.git
-cd cos-kit
-python3 tools/test_drive.py
+        <div class="qs-head"><span>Terminal (Linux, Mac, Windows PowerShell)</span><button class="copy-btn" type="button" data-copy-target="prompt-cli">Copy</button></div>
+        <pre id="prompt-cli"><code><span class="cm"># 1. Install DeepSeek Harness Desktop, then open it once and quit it.
+#    In its menu choose "Manage dsh Command... > Install".</span>
+<span class="cm"># 2. Install COS Kit for Desktop:</span>
+curl -fsSL https://ai-harness.startupcontinuity.com/install.sh | sh
 
-<span class="cm"># 2. See what an install would do. This writes nothing.</span>
-python3 install.py plan --harness all
-
-<span class="cm"># 3. Install for real. Every file is checked first (the signature check</span>
-<span class="cm">#    needs the 'cryptography' package:</span>
-<span class="cm">#    python3 -m pip install --user cryptography).</span>
-python3 setup.py --harness all --profile light --public-key cos-kit-public.pem</code></pre>
+<span class="cm"># On Windows PowerShell, run this one line instead:</span>
+<span class="cm"># irm https://ai-harness.startupcontinuity.com/install.ps1 | iex</span></code></pre>
       </div>
       <div class="qs-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
-        <div class="qs-head"><span>paste into DeepSeek / OpenCode / Claude / Codex / Gemini</span><button class="copy-btn" type="button" data-copy-target="prompt-ai">Copy</button></div>
-        <pre id="prompt-ai"><code>Install COS Kit (free, open source) from https://github.com/StartUpContinuity-com/cos-kit onto this machine.
+        <div class="qs-head"><span>paste into your assistant</span><button class="copy-btn" type="button" data-copy-target="prompt-ai">Copy</button></div>
+        <pre id="prompt-ai"><code>Set up COS Kit for my DeepSeek Harness Desktop app.
 
-Follow this sequence exactly and stop where I say WAIT:
-1. Clone the repository into ./cos-kit and read its README.md first.
-2. Run the practice run: python3 tools/test_drive.py
-   It must PASS before anything else. It changes nothing on this machine.
-3. Show me what my machine already has, without writing anything:
-   python3 install.py plan --harness all
-    Expect it to list the AI assistants it finds (terminal programs and desktop
-    apps such as OpenCode, ChatGPT, Claude, Codex, DeepSeek and Gemini), name any
-    apps it is unsure about, and clearly report if it finds nothing.
-    Show me the report, then WAIT for my approval before installing.
-4. Checking the download needs one extra Python package. Run:
-   python3 -c "import cryptography"
-   If it fails, ask me, then install it (python3 -m pip install --user
-   cryptography; on externally-managed systems use a virtual environment)
-   and continue.
-5. Once I approve, run the setup:
-   python3 setup.py --harness all --profile light --public-key cos-kit-public.pem
-   It prints what it found, installs the checked package, connects my
-   assistants and sets up the optional tools. If Podman is missing it will
-   offer to install it. Relay that approval prompt to me; never approve it
-   on your own.
-6. After setup, run: python3 "$HOME/.local/cos-kit/bin/cos-kit.py" kit doctor
-   and: python3 "$HOME/.local/cos-kit/bin/cos-kit.py" capability list
-   Report any problems; do not attempt repairs without showing me first.
-7. Tell me to restart you, then load the cos-start skill and confirm it works
-   with: python3 "$HOME/.local/cos-kit/bin/cos-kit.py" kit skill read cos-start
-   For business documents it will point you at the built-in cos-templates
-   library (business case, project charter, RAID log, OGSM one-pager and more),
-   and cos-consulting adds McKinsey-style problem solving and storylines.
-8. OPTIONAL, brand alignment: if I want documents styled to my brand, I give
-   you my website link, a CSS file, or an example Office document; you ask me
-   before any network fetch, run the cos-brand skill, and show me the palette
-   (with contrast warnings) before applying it. Skipping is fine.
+1. Check whether DeepSeek Harness Desktop is installed on this machine.
+   If not, download the official installer for my operating system from
+   https://download.deepseek.com (Windows: the win-x64 .exe; Mac: the mac-arm64 .zip),
+   verify it, and tell me to run it. Then wait.
+2. Tell me to open DeepSeek Harness once, quit it fully (also from the system tray),
+   and choose "Manage dsh Command... > Install" in its menu. Then wait for me.
+3. Install COS Kit:
+   - Windows PowerShell: irm https://ai-harness.startupcontinuity.com/install.ps1 | iex
+   - Linux or Mac: curl -fsSL https://ai-harness.startupcontinuity.com/install.sh | sh
+4. Show me the result of the installer's verification lines, then tell me to restart
+   DeepSeek Harness, start a new session with the "COS Orchestrator" preset, open a
+   folder for my business, and ask: "Set up this workspace in COS Kit".
 
-Constraints: use made-up test data only; never pass --development-unsigned;
-do not pull container images, change system settings or use the network beyond
-the download and the git clone without asking me first; never put passwords or
-keys in prompts, files or logs.</code></pre>
+Constraints: ask me before any network download beyond the addresses above; never
+pass --development-unsigned; use made-up test data only; never put passwords or keys
+in files or logs.</code></pre>
       </div>
     </div>
   </section>

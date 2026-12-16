@@ -24,6 +24,18 @@ optionally captures the user's brand from a website link, CSS file or Office doc
 example (one user-approved fetch, then offline) into config/branding.json and aligns
 document styling with WCAG contrast guardrails.
 
+## One-line install for DeepSeek Harness Desktop
+
+1. Install DeepSeek Harness Desktop (Windows .exe or Mac .zip from
+   https://download.deepseek.com/dsh-desk/feeds/<target>/stable*.yml). Open it once,
+   fully quit it, and in its menu choose "Manage dsh Command... > Install".
+2. Windows PowerShell: irm https://ai-harness.startupcontinuity.com/install.ps1 | iex
+   Linux or Mac:        curl -fsSL https://ai-harness.startupcontinuity.com/install.sh | sh
+   The installer adds COS Kit, the Desktop bundle (COS Orchestrator plus eight role
+   presets: Project Manager, Marketing, Sales, Finance, Operations, Business Analyst,
+   Research Assistant, Strategy Consultant) and the COS skills.
+3. Restart Desktop, new session, choose "COS Orchestrator", open a business folder.
+
 ## Install (a safe path: follow in order)
 
 1. Download the release archive (stable URL, always the newest published release):
