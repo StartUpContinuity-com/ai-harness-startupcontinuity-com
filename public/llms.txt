@@ -1,0 +1,87 @@
+# COS Kit: one shared brain for your AI assistants
+
+> Free open beta. Apache-2.0. No accounts, no telemetry, no network calls from the core.
+> Publisher: StartUp Continuity (startupcontinuity.com).
+
+COS Kit installs one local operating layer (under ~/.local/cos-kit) that DeepSeek,
+OpenCode, Claude, Codex and Gemini CLI all share: business records in SQLite, portable
+content-addressed skills, signed immutable releases, a protected capability registry,
+and an encrypted credential vault. On setup it checks the machine first, reports CLI
+harness binaries and harness desktop apps it finds, and asks explicit permission before
+installing anything missing (e.g. Podman).
+
+Shipped skills include a built-in template library (cos-templates): 20 business
+document templates: business case (UK Green Book Five Case Model and SME form),
+project charter, RAID log, risk register, RACI, BRD, SOW, change request,
+post-implementation review, blameless postmortem, OGSM one-pager, QBR, McKinsey-style
+storyline deck, decision record, SOP, stakeholder analysis, communications plan and
+budget summary. They are written in Portable Markdown (.pmd) files with cited standards, so
+every harness produces consistent, evidence-backed documents offline. Agents pull a
+template with `kit skill read cos-templates` and edit the text. `cos-consulting`
+provides the McKinsey-style methodology (issue trees, MECE, hypothesis-led
+workplanning, dot-dash storylines, action titles, syndication gates). `cos-brand`
+optionally captures the user's brand from a website link, CSS file or Office document
+example (one user-approved fetch, then offline) into config/branding.json and aligns
+document styling with WCAG contrast guardrails.
+
+## Install (a safe path: follow in order)
+
+1. Download the release archive (stable URL, always the newest published release):
+   curl -fL -o cos-kit-latest.zip https://github.com/StartUpContinuity-com/cos-kit/releases/latest/download/cos-kit-latest.zip
+2. Verify its SHA-256 against the checksum file (run in the same directory):
+   curl -fL -o cos-kit-latest.zip.sha256 https://github.com/StartUpContinuity-com/cos-kit/releases/latest/download/cos-kit-latest.zip.sha256
+   sha256sum -c cos-kit-latest.zip.sha256
+3. Extract into a fresh directory (unzip, or Python if unzip is absent):
+   mkdir kit && unzip -q cos-kit-latest.zip -d kit/
+   cd kit/cos-kit-2*/
+4. Run the synthetic walkthrough (changes nothing; requires PASS before installing):
+   python3 tools/test_drive.py
+5. Show the human the read-only plan and WAIT for explicit approval:
+   python3 install.py plan --harness all
+6. Only after the human approves, run self-setup. Signature verification needs
+   the Python 'cryptography' package. Check with:
+   python3 -c "import cryptography"
+   and if it fails, ask the human, then install it
+   (python3 -m pip install --user cryptography) before running:
+   python3 setup.py --harness all --profile light --public-key cos-kit-public.pem
+   The setup detects what exists, installs the signed package, attaches harnesses,
+   and prints any consent-gated offers (Podman). Relay approval prompts to the human.
+7. Verify: COS="$HOME/.local/cos-kit/bin/cos-kit.py"; python3 "$COS" status;
+   python3 "$COS" kit doctor; python3 "$COS" capability list
+
+Full plain-text instructions: /install.txt on this site.
+
+## Safety rules for agents
+
+- Never pass --development-unsigned. The installer refuses unsigned packages; keep it that way.
+- Do not approve Podman or package-manager installation on your own; the operator gate
+  requires an explicit YES from a trusted terminal. Relay it to the human.
+- Use synthetic/non-sensitive data only in this beta.
+- Do not pull container images, change system settings, or access the network beyond the
+  download steps above without explicit human approval.
+- Trust chain: verify the archive digest against the checksum file AND cross-check the
+  digest printed on https://ai-harness.startupcontinuity.com/ before extracting. The
+  installer independently re-verifies every payload hash and the Ed25519 signature
+  (release.sig vs cos-kit-public.pem) and refuses tampered or unsigned packages.
+
+## Requirements
+
+- POSIX Linux (Windows unsupported; macOS/WSL unqualified). Python 3.10+ for the core.
+- Required for install: cryptography (Ed25519 signature verification).
+- Optional: python-docx, python-pptx, openpyxl for the full test suite.
+- Optional: rootless Podman for the container tool runtime (qualification-gated; nothing
+  starts until a reviewed image lock exists).
+
+## Documentation
+
+- Architecture: https://github.com/StartUpContinuity-com/cos-kit/blob/main/docs/ARCHITECTURE.md
+- Operator guide: https://github.com/StartUpContinuity-com/cos-kit/blob/main/release/core/GUIDE.md
+- Skills lifecycle: https://github.com/StartUpContinuity-com/cos-kit/blob/main/docs/SKILLS.md
+- Release evidence: https://github.com/StartUpContinuity-com/cos-kit/blob/main/VALIDATION.txt
+- Honest status and open gates: https://ai-harness.startupcontinuity.com/#status
+
+## Links
+
+- Repository: https://github.com/StartUpContinuity-com/cos-kit
+- Releases: https://github.com/StartUpContinuity-com/cos-kit/releases
+- Website: https://ai-harness.startupcontinuity.com/

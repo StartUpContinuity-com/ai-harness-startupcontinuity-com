@@ -1,0 +1,72 @@
+COS KIT: AGENT INSTALL INSTRUCTIONS (plain text)
+==================================================
+Free open beta. Apache-2.0. Publisher: StartUp Continuity.
+Audience: an AI coding agent whose operator pointed it at this website.
+Rule zero: you are capable, but the human approves. Stop at every WAIT.
+
+STEP 1: DOWNLOAD (stable URL, always newest release)
+  curl -fL -o cos-kit-latest.zip https://github.com/StartUpContinuity-com/cos-kit/releases/latest/download/cos-kit-latest.zip
+
+STEP 2: VERIFY
+  curl -fL -o cos-kit-latest.zip.sha256 https://github.com/StartUpContinuity-com/cos-kit/releases/latest/download/cos-kit-latest.zip.sha256
+  sha256sum -c cos-kit-latest.zip.sha256
+  Cross-check the digest shown on https://ai-harness.startupcontinuity.com/ before trusting the archive.
+  The installer will independently re-verify all payload hashes and the Ed25519 signature.
+
+STEP 3: EXTRACT
+  mkdir kit && unzip -q cos-kit-latest.zip -d kit/
+  (if unzip is missing: python3 -m zipfile -e cos-kit-latest.zip kit/)
+  cd kit/cos-kit-2*/
+
+STEP 4: SYNTHETIC WALKTHROUGH (changes nothing; must PASS before continuing)
+  python3 tools/test_drive.py
+
+STEP 5: SHOW THE HUMAN, THEN WAIT
+  python3 install.py plan --harness all
+  This prints detected CLI harness binaries, harness desktop apps, possible
+  AI-assistant apps (name only) and the Podman status. Writes nothing.
+  Present the output to the human and WAIT for explicit approval.
+
+STEP 6: INSTALL (only after human approval)
+  Signature verification needs the Python 'cryptography' package. Check first:
+    python3 -c "import cryptography"
+  If it fails, ask the human, then install it and continue:
+    python3 -m pip install --user cryptography
+  (externally-managed/PEP 668 systems may need a virtual environment).
+  Then run self-setup:
+  python3 setup.py --harness all --profile light --public-key cos-kit-public.pem
+  - Detects the machine first, installs the signature-verified package,
+    attaches harnesses, configures the tool runtime profile.
+  - If Podman is missing it offers a consent-gated install; the terminal gate
+    requires an explicit YES from a trusted terminal. Relay it to the human;
+    never approve on your own.
+
+STEP 7: VERIFY
+  COS="$HOME/.local/cos-kit/bin/cos-kit.py"
+  python3 "$COS" status
+  python3 "$COS" kit doctor
+  python3 "$COS" capability list
+
+STEP 8: CONNECT YOUR HARNESS
+  Restart the harness and load the cos-start skill. The installed stubs are
+  discovery adapters: they instruct the harness to run
+  python3 "$COS" kit skill read <name> for canonical skill content.
+
+HARD RULES
+- Never use --development-unsigned.
+- Synthetic/non-sensitive data only in this beta.
+- No container image pulls, no system changes, no network use beyond steps 1-2
+  without explicit human approval.
+- The installer refuses unsigned or tampered packages by design. Do not work
+  around that; report instead.
+
+REQUIREMENTS
+- POSIX Linux; Python 3.10+. Windows unsupported; macOS/WSL unqualified.
+- Required for install: cryptography (Ed25519 signature verification).
+- Optional test-suite deps: python-docx, python-pptx, openpyxl.
+- Optional: rootless Podman for the container tool runtime (qualification-gated).
+
+MORE
+- https://ai-harness.startupcontinuity.com/            (this site)
+- https://github.com/StartUpContinuity-com/cos-kit     (source, docs, releases)
+- VALIDATION.txt inside the archive                    (evidence for this build)
